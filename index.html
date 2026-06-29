@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ntfy.sh Web Demo</title>
+    <!-- Google Fonts for rich aesthetics -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"></path></svg>
+          <h1>ntfy.sh <span>Demo</span></h1>
+        </div>
+        <p class="subtitle">Real-time Push Notifications</p>
+      </header>
+
+      <main>
+        <section class="card config-section">
+          <h2>Configuration</h2>
+          <div class="input-group">
+            <label for="topicInput">Topic Name</label>
+            <div class="topic-input-wrapper">
+              <span class="prefix">ntfy.sh/</span>
+              <input type="text" id="topicInput" value="demo_custom_topic_xyz" />
+            </div>
+            <p class="hint">Use a unique topic name to avoid receiving random messages.</p>
+          </div>
+          <button id="connectBtn" class="btn primary">Connect to Topic</button>
+          <div id="connectionStatus" class="status disconnected">Disconnected</div>
+        </section>
+
+        <section class="card publish-section disabled" id="publishSection">
+          <h2>Send Notification</h2>
+          <form id="publishForm">
+            <div class="input-group">
+              <label for="msgTitle">Title</label>
+              <input type="text" id="msgTitle" placeholder="Notification Title" />
+            </div>
+            <div class="input-group">
+              <label for="msgBody">Message</label>
+              <textarea id="msgBody" rows="3" placeholder="Type your message here..." required></textarea>
+            </div>
+            <div class="input-group">
+              <label for="msgTags">Tags (Emojis/Comma separated)</label>
+              <input type="text" id="msgTags" placeholder="e.g. warning, skull, 🎉" />
+            </div>
+            <button type="submit" class="btn send-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Send Push
+            </button>
+          </form>
+        </section>
+
+        <section class="card feed-section">
+          <h2>Live Feed <span class="badge" id="feedCount">0</span></h2>
+          <div class="feed-container" id="feedContainer">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <p>No messages yet. Connect and send one!</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
